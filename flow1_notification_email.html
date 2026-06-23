@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"></head>
+<body style="margin:0;padding:0;background-color:#f5f5f5;font-family:Segoe UI,Arial,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f5f5f5;">
+  <tr>
+    <td align="center" style="padding:24px 16px;">
+      <table width="640" cellpadding="0" cellspacing="0" border="0" style="background-color:#ffffff;border-radius:8px;overflow:hidden;">
+
+        <!-- HEADER -->
+        <tr>
+          <td style="background-color:#0078d4;padding:28px 32px;">
+            <p style="margin:0 0 4px 0;font-size:12px;color:#c7e0f4;font-family:Segoe UI,Arial,sans-serif;">Ticket Analyzer Copilot Agent</p>
+            <h1 style="margin:0;font-size:20px;font-weight:600;color:#ffffff;font-family:Segoe UI,Arial,sans-serif;">Microsoft Case Creation Request</h1>
+            <table cellpadding="0" cellspacing="0" border="0" style="margin-top:10px;">
+              <tr>
+                <td style="background-color:rgba(255,255,255,0.2);border-radius:20px;padding:3px 12px;">
+                  <span style="font-size:12px;font-weight:600;color:#ffffff;font-family:Segoe UI,Arial,sans-serif;">&#9203; Awaiting Approval</span>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- TICKET & PARTNER DETAILS -->
+        <tr>
+          <td style="padding:24px 32px;border-bottom:1px solid #edebe9;">
+            <p style="margin:0 0 14px 0;font-size:11px;font-weight:700;color:#0078d4;text-transform:uppercase;letter-spacing:0.8px;font-family:Segoe UI,Arial,sans-serif;">Ticket &amp; Partner Details</p>
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="48%" style="padding-right:8px;padding-bottom:10px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Ticket ID</p>
+                        <p style="margin:0;font-size:14px;font-weight:600;color:#0078d4;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td width="48%" style="padding-left:8px;padding-bottom:10px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Scope</p>
+                        <p style="margin:0;font-size:14px;font-weight:600;color:#0078d4;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_5']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td width="48%" style="padding-right:8px;padding-bottom:10px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Partner / Client</p>
+                        <p style="margin:0;font-size:14px;color:#242424;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_1']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td width="48%" style="padding-left:8px;padding-bottom:10px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Sales Organization</p>
+                        <p style="margin:0;font-size:14px;color:#242424;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_11']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td width="48%" style="padding-right:8px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Client Executive</p>
+                        <p style="margin:0;font-size:14px;color:#242424;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_2']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td width="48%" style="padding-left:8px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Commit Manager</p>
+                        <p style="margin:0;font-size:14px;color:#242424;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_3']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- SUBSCRIPTION DETAILS -->
+        <tr>
+          <td style="padding:24px 32px;border-bottom:1px solid #edebe9;">
+            <p style="margin:0 0 14px 0;font-size:11px;font-weight:700;color:#0078d4;text-transform:uppercase;letter-spacing:0.8px;font-family:Segoe UI,Arial,sans-serif;">Subscription Details</p>
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="48%" style="padding-right:8px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Selected Subscription</p>
+                        <p style="margin:0;font-size:14px;color:#242424;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_12']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td width="48%" style="padding-left:8px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Subscription Status</p>
+                        <p style="margin:0;font-size:14px;font-weight:600;color:#107c10;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_4']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- ENGINEER DETAILS -->
+        <tr>
+          <td style="padding:24px 32px;border-bottom:1px solid #edebe9;">
+            <p style="margin:0 0 14px 0;font-size:11px;font-weight:700;color:#0078d4;text-transform:uppercase;letter-spacing:0.8px;font-family:Segoe UI,Arial,sans-serif;">Requested By</p>
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="48%" style="padding-right:8px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Engineer</p>
+                        <p style="margin:0;font-size:14px;color:#242424;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_9']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+                <td width="48%" style="padding-left:8px;vertical-align:top;">
+                  <table width="100%" cellpadding="12" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+                    <tr>
+                      <td>
+                        <p style="margin:0 0 4px 0;font-size:11px;font-weight:600;color:#605e5c;text-transform:uppercase;letter-spacing:0.5px;font-family:Segoe UI,Arial,sans-serif;">Email</p>
+                        <p style="margin:0;font-size:14px;color:#242424;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_10']}</p>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- ISSUE SUMMARY -->
+        <tr>
+          <td style="padding:24px 32px;border-bottom:1px solid #edebe9;">
+            <p style="margin:0 0 12px 0;font-size:11px;font-weight:700;color:#0078d4;text-transform:uppercase;letter-spacing:0.8px;font-family:Segoe UI,Arial,sans-serif;">Issue Summary</p>
+            <table width="100%" cellpadding="14" cellspacing="0" border="0" style="background-color:#f3f2f1;border-radius:6px;">
+              <tr><td style="font-size:14px;line-height:1.6;color:#323130;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_6']}</td></tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- TROUBLESHOOTING STEPS -->
+        <tr>
+          <td style="padding:24px 32px;border-bottom:1px solid #edebe9;">
+            <p style="margin:0 0 12px 0;font-size:11px;font-weight:700;color:#0078d4;text-transform:uppercase;letter-spacing:0.8px;font-family:Segoe UI,Arial,sans-serif;">Troubleshooting Steps Taken</p>
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="4" style="background-color:#0078d4;">&nbsp;</td>
+                <td style="background-color:#deecf9;padding:14px 16px;font-size:14px;line-height:1.6;color:#323130;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_7']}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- JUSTIFICATION -->
+        <tr>
+          <td style="padding:24px 32px;border-bottom:1px solid #edebe9;">
+            <p style="margin:0 0 12px 0;font-size:11px;font-weight:700;color:#0078d4;text-transform:uppercase;letter-spacing:0.8px;font-family:Segoe UI,Arial,sans-serif;">Justification for Microsoft Involvement</p>
+            <table width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td width="4" style="background-color:#ffb900;">&nbsp;</td>
+                <td style="background-color:#fff4ce;padding:14px 16px;font-size:14px;line-height:1.6;color:#323130;font-family:Segoe UI,Arial,sans-serif;">@{triggerBody()?['text_8']}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- FOOTER -->
+        <tr>
+          <td style="background-color:#f3f2f1;padding:16px 32px;">
+            <p style="margin:0;font-size:12px;color:#605e5c;font-family:Segoe UI,Arial,sans-serif;">Generated automatically by <strong>Ticket Analyzer Copilot Agent</strong>. The approval request has been sent. You will receive a further notification once the decision is made.</p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

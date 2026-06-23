@@ -1,0 +1,325 @@
+kind: AdaptiveDialog
+modelDescription: |-
+  Handles Microsoft case creation requests when a ticket is in-scope.
+  Retrieves partner/subscription data via Fabric Data agent.
+  Confirms troubleshooting steps and justification before sending approval request.
+  This is one part of the overall support workflow, not the primary agent function.
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: EscalateToMicrosoft
+    triggerQueries:
+      - escalate to Microsoft
+      - request MS escalation
+      - escalate this ticket
+      - need Microsoft support
+      - raise escalation
+      - send escalation approval
+      - create Microsoft case
+      - open MS ticket
+
+  actions:
+    - kind: SetVariable
+      id: setEngineerName
+      variable: Topic.varEngineerName
+      value: System.User.DisplayName
+
+    - kind: SetVariable
+      id: setEngineerEmail
+      variable: Topic.varEngineerEmail
+      value: =System.User.Email
+
+    - kind: Question
+      id: askPartnerName
+      variable: Topic.varPartnerName
+      prompt: What is the Sold-to Name for the partner or client on this ticket?
+      entity: StringPrebuiltEntity
+
+    - kind: Question
+      id: askSalesOrg
+      variable: Topic.varSalesOrg
+      prompt: "What is the Sales Organization for {Topic.varPartnerName}? For example: 7000 United Kingdom, 7600 Germany, 8200 France."
+      entity: StringPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: checkClientExec
+      conditions:
+        - id: conditionClientExecEmpty
+          condition: =IsBlank(Topic.varClientExec)
+          actions:
+            - kind: Question
+              id: askClientExec
+              variable: Topic.varClientExec
+              prompt: Who is the Client Executive for {Topic.varPartnerName}?
+              entity: StringPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: checkRepOwner
+      conditions:
+        - id: conditionRepOwnerEmpty
+          condition: =IsBlank(Topic.varRepOwner)
+          actions:
+            - kind: Question
+              id: askRepOwner
+              variable: Topic.varRepOwner
+              prompt: Who is the Commit Manager for {Topic.varPartnerName}?
+              entity: StringPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: checkSubscriptionStatus
+      conditions:
+        - id: conditionSubscriptionEmpty
+          condition: =IsBlank(Topic.varSubscriptionStatus)
+          actions:
+            - kind: Question
+              id: askSubscriptionStatus
+              variable: Topic.varSubscriptionStatus
+              prompt: What is the subscription status for {Topic.varPartnerName}?
+              entity: StringPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: checkSelectedSubscription
+      conditions:
+        - id: conditionSelectedSubEmpty
+          condition: =IsBlank(Topic.varSelectedSubscription)
+          actions:
+            - kind: Question
+              id: askSelectedSubscription
+              variable: Topic.varSelectedSubscription
+              prompt: "Which subscription SKU is this escalation related to? For example: Microsoft 365 Business Premium, Azure Plan."
+              entity: StringPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: checkTicketId
+      conditions:
+        - id: conditionTicketKnown
+          condition: =!IsBlank(Topic.varTicketId)
+          actions:
+            - kind: SendActivity
+              id: confirmTicketIdMsg
+              activity: I have ticket **{Topic.varTicketId}** from our conversation.
+
+      elseActions:
+        - kind: Question
+          id: askTicketId
+          variable: Topic.varTicketId
+          prompt: What is the ticket ID for this escalation?
+          entity: StringPrebuiltEntity
+
+    - kind: ConditionGroup
+      id: checkIssueScope
+      conditions:
+        - id: conditionScopeKnown
+          condition: =!IsBlank(Topic.varIssueScope)
+          actions:
+            - kind: SendActivity
+              id: confirmScopeMsg
+              activity: Scope identified as **{Topic.varIssueScope}**.
+
+      elseActions:
+        - kind: Question
+          id: askIssueScope
+          variable: Topic.varIssueScopeRaw
+          prompt: What is the scope of this ticket?
+          entity:
+            kind: EmbeddedEntity
+            definition:
+              kind: ClosedListEntity
+              items:
+                - id: m365
+                  displayName: M365
+
+                - id: azure
+                  displayName: Azure
+
+                - id: onpremm365
+                  displayName: On-Prem M365
+
+                - id: onpreminfra
+                  displayName: On-Prem Infra
+
+        - kind: SetVariable
+          id: setIssueScopeFromChoice
+          variable: Topic.varIssueScope
+          value: =Text(Topic.varIssueScopeRaw)
+
+    - kind: ConditionGroup
+      id: checkIssueSummary
+      conditions:
+        - id: conditionSummaryKnown
+          condition: =!IsBlank(Topic.varIssueSummary)
+          actions:
+            - kind: SendActivity
+              id: confirmSummaryMsg
+              activity: "Issue summary from our conversation: **{Topic.varIssueSummary}**"
+
+      elseActions:
+        - kind: Question
+          id: askIssueSummary
+          variable: Topic.varIssueSummary
+          prompt: Please provide a brief summary of the issue (2-3 sentences).
+          entity: StringPrebuiltEntity
+
+    - kind: SendActivity
+      id: showTroubleshootingSummary
+      activity: |-
+        Here are the troubleshooting steps we covered during this session:
+
+        {Topic.varTroubleshootingSteps}
+
+        Please confirm these steps were attempted before we proceed.
+
+    - kind: Question
+      id: askTroubleshootingConfirm
+      variable: Topic.varTroubleshootingConfirm
+      prompt: Were these troubleshooting steps attempted?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: yesSteps
+              displayName: Yes, all steps attempted
+
+            - id: partialSteps
+              displayName: Partially attempted
+
+            - id: noSteps
+              displayName: No, not yet attempted
+
+    - kind: Question
+      id: askEscalationJustification
+      variable: Topic.varEscalationJustification
+      prompt: Why does this require Microsoft involvement?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: noResolution
+              displayName: No resolution path available
+
+            - id: partnerSLA
+              displayName: Partner SLA at risk
+
+            - id: cloudCareScope
+              displayName: In-scope for CloudCare
+
+            - id: platformIssue
+              displayName: Confirmed platform/product issue
+
+            - id: other
+              displayName: Other
+
+    - kind: SendActivity
+      id: sendSummary
+      activity: |-
+        Here is a summary of the Microsoft case creation request:
+
+        Ticket: {Topic.varTicketId}
+        Partner: {Topic.varPartnerName}
+        Sales Org: {Topic.varSalesOrg}
+        Client Exec: {Topic.varClientExec}
+        Commit Manager: {Topic.varRepOwner}
+        Subscription: {Topic.varSelectedSubscription}
+        Subscription Status: {Topic.varSubscriptionStatus}
+        Scope: {Topic.varIssueScope}
+        Summary: {Topic.varIssueSummary}
+        Troubleshooting: {Topic.varTroubleshootingConfirm}
+        Justification: {Topic.varEscalationJustification}
+
+    - kind: Question
+      id: askConfirmSend
+      variable: Topic.varConfirmSend
+      prompt: Shall I send this approval request to the {Topic.varIssueScope} team?
+      entity:
+        kind: EmbeddedEntity
+        definition:
+          kind: ClosedListEntity
+          items:
+            - id: yesSend
+              displayName: Yes, send it
+
+            - id: noCancel
+              displayName: No, cancel
+
+    - kind: ConditionGroup
+      id: checkConfirmation
+      conditions:
+        - id: conditionYes
+          condition: =Topic.varConfirmSend = 'cr2eb_TicketAnalyzerDEV.topic.RequestMicrosoftEscalationApproval.main.askConfirmSend'.yesSend
+          actions:
+            - kind: InvokeFlowAction
+              id: invokeFlowAction_hQSEz3
+              input:
+                binding:
+                  text: =Topic.varTicketId
+                  text_1: =Topic.varPartnerName
+                  text_10: =Topic.varEngineerEmail
+                  text_11: =Topic.varSalesOrg
+                  text_12: =Topic.varSelectedSubscription
+                  text_2: =Topic.varClientExec
+                  text_3: =Topic.varRepOwner
+                  text_4: =Topic.varSubscriptionStatus
+                  text_5: =Topic.varIssueScope
+                  text_6: =Topic.varIssueSummary
+                  text_7: =Text(Topic.varTroubleshootingConfirm)
+                  text_8: =Text(Topic.varEscalationJustification)
+                  text_9: =Topic.varEngineerName
+
+              output: {}
+              flowId: 2ec0bf1a-0854-4004-469e-2b31205e10a5
+
+            - kind: SendActivity
+              id: sendApprovalConfirmation
+              activity: Done! The approval request for ticket {Topic.varTicketId} has been sent to the {Topic.varIssueScope} team. You will receive a Teams notification once the team responds.
+
+      elseActions:
+        - kind: SendActivity
+          id: sendCancellation
+          activity: No problem, request cancelled. Let me know if you need anything else.
+
+inputType:
+  properties:
+    varClientExec:
+      displayName: Client Executive
+      type: String
+
+    varIssueScope:
+      displayName: Issue Scope
+      type: String
+
+    varIssueSummary:
+      displayName: Issue Summary
+      type: String
+
+    varPartnerName:
+      displayName: Partner Name
+      type: String
+
+    varRepOwner:
+      displayName: Commit Manager
+      type: String
+
+    varSalesOrg:
+      displayName: Sales Organization
+      type: String
+
+    varSelectedSubscription:
+      displayName: Selected Subscription SKU
+      type: String
+
+    varSubscriptionStatus:
+      displayName: Subscription Status
+      type: String
+
+    varTicketId:
+      displayName: Ticket ID
+      type: String
+
+    varTroubleshootingSteps:
+      displayName: Troubleshooting Steps
+      type: String
+
+outputType: {}
